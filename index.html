@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СВ&СЬ | Главная</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400;1,600&family=Montserrat:wght@400;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <div class="menu-container">
+                <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <nav class="dropdown-menu" id="dropdownMenu">
+                    <a href="#about">О нас</a>
+                    <a href="#tariffs">Тарифы</a>
+                    <a href="#staff">Персонал</a>
+                </nav>
+            </div>
+
+            <a href="#" class="logo-link">
+                <img src="svas/logo.jpg" alt="СВ&СЬ" class="logo-img" decoding="sync">
+            </a>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">СВАСЬ, с кальяна не слазь...        Никогда...</h1>
+            <p class="hero-subtitle">Это место - рай для ваших вкусовых сосочков</p>
+        </div>
+    </section>
+
+    <!-- О НАС: 8 ФОТО -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>О нашем заведении</h2>
+            
+            <div class="slider-container">
+                <div class="slider-track" id="sliderTrack">
+                    <img src="svas/int1.jpg" alt="Интерьер 1" decoding="sync" loading="eager">
+                    <img src="svas/int2.jpg" alt="Интерьер 2" decoding="sync" loading="eager">
+                    <img src="svas/int3.jpg" alt="Интерьер 3" decoding="sync" loading="eager">
+                    <img src="svas/int4.jpg" alt="Интерьер 4" decoding="sync" loading="eager">
+                    <img src="svas/int5.jpg" alt="Интерьер 5" decoding="sync" loading="eager">
+                    <img src="svas/int6.jpg" alt="Интерьер 6" decoding="sync" loading="eager">
+                    <img src="svas/int7.jpg" alt="Интерьер 7" decoding="sync" loading="eager">
+                    <img src="svas/int8.jpg" alt="Интерьер 8" decoding="sync" loading="eager">
+                </div>
+                
+                <button class="slider-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+                <button class="slider-btn next" onclick="moveSlide(1)">&#10095;</button>
+                
+                <div class="slider-dots">
+                    <span class="dot active" onclick="currentSlide(0)"></span>
+                    <span class="dot" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                    <span class="dot" onclick="currentSlide(4)"></span>
+                    <span class="dot" onclick="currentSlide(5)"></span>
+                    <span class="dot" onclick="currentSlide(6)"></span>
+                    <span class="dot" onclick="currentSlide(7)"></span>
+                </div>
+            </div>
+
+            <p class="about-text">Тёмный мрамор, мягкое золото и приглушенный свет — мы создали пространство, где каждая деталь работает на твое настроение. Любимая музыка, профессиональные мастера и дым, который становится частью атмосферы.</p>
+        </div>
+    </section>
+
+    <!-- ТАРИФЫ -->
+    <section class="tariffs-section" id="tariffs">
+        <div class="container">
+            <h2>Наши тарифы</h2>
+            <div class="tariffs-grid">
+                
+                <div class="tariff-card" onclick="openModal('modal-standard')">
+                    <div class="tariff-content">
+                        <h3>Стандарт</h3>
+                        <p>Классический кальян, чайник чая и уютный столик в общем зале.</p>
+                        <span class="price">от 1500 ₽</span>
+                    </div>
+                </div>
+
+                <div class="tariff-card" onclick="openModal('modal-premium')">
+                    <div class="tariff-content">
+                        <h3>Премиум</h3>
+                        <p>Авторский кальян на фруктовой чаше, VIP-комната и барные закуски.</p>
+                        <span class="price">от 3000 ₽</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ПЕРСОНАЛ -->
+    <section class="staff-section" id="staff">
+        <div class="container">
+            <h2>Наш персонал</h2>
+            <div class="staff-grid">
+
+                <div class="staff-card">
+                    <img src="svas/rab1.jpg" alt="Марк" class="staff-photo" decoding="sync">
+                    <p class="staff-text">Марк — Старший кальянный мастер-миксолог. Отвечает за авторские миксы, редкие сигарные линейки и подбор идеальной крепости под настроение гостя.</p>
+                </div>
+
+                <div class="staff-card">
+                    <img src="svas/rab2.jpg" alt="Дмитрий" class="staff-photo" decoding="sync">
+                    <p class="staff-text">Дмитрий — Персональный VIP-хост. Отвечает за сопровождение гостей в VIP-залах, настройку света, звука, PlayStation 5 и персональный сервис на протяжении всего вечера.</p>
+                </div>
+
+                <div class="staff-card">
+                    <img src="svas/rab3.jpg" alt="Владислав" class="staff-photo" decoding="sync">
+                    <p class="staff-text">Владислав — Кальянный мастер. Специализируется на классических и фруктовых чашах, тонкой работе с жаром и быстрой подаче без потери вкуса.</p>
+                </div>
+
+                <div class="staff-card">
+                    <img src="svas/rab4.jpg" alt="София и Полина" class="staff-photo" decoding="sync">
+                    <p class="staff-text">София и Полина — Хостес и менеджеры гостевого сервиса. Встречают гостей, подбирают идеальный зал под настроение компании и следят за комфортом и подачей в лаунж-зоне.</p>
+                </div>
+
+                <div class="staff-card">
+                    <img src="svas/rab5.jpg" alt="Матвей" class="staff-photo" decoding="sync">
+                    <p class="staff-text">Матвей — Шеф-бармен и чайный мастер. Отвечает за авторскую коктейльную карту, редкие элитные напитки и подачу листовых чаёв на свече.</p>
+                </div>
+
+                <div class="staff-card">
+                    <img src="svas/rab6.jpg" alt="Ксения" class="staff-photo" decoding="sync">
+                    <p class="staff-text">Ксения — Администратор. Отвечает за встречу гостей, бронирование стандартных и VIP-залов и безупречную атмосферу в течение всего вечера.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- МОДАЛКА СТАНДАРТ (БЕЗ ФОРМЫ, ТОЛЬКО КНОПКА) -->
+    <div id="modal-standard" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close-btn" onclick="closeModal('modal-standard')">&times;</span>
+            <h2>Тариф «Стандарт»</h2>
+            
+            <div class="modal-layout">
+                <div class="modal-room-grid" id="standardGrid">
+                    <img src="svas/st1.1.jpg" alt="Комната 1" class="room-thumb selected" onclick="selectRoom('standard', 1, this)" decoding="sync">
+                    <img src="svas/st2.1.jpg" alt="Комната 2" class="room-thumb" onclick="selectRoom('standard', 2, this)" decoding="sync">
+                    <img src="svas/st3.1.jpg" alt="Комната 3" class="room-thumb" onclick="selectRoom('standard', 3, this)" decoding="sync">
+                    <img src="svas/st4.1.jpg" alt="Комната 4" class="room-thumb" onclick="selectRoom('standard', 4, this)" decoding="sync">
+                    <img src="svas/st5.1.jpg" alt="Комната 5" class="room-thumb" onclick="selectRoom('standard', 5, this)" decoding="sync">
+                    <img src="svas/st6.1.jpg" alt="Комната 6" class="room-thumb" onclick="selectRoom('standard', 6, this)" decoding="sync">
+                    <img src="svas/st7.1.jpg" alt="Комната 7" class="room-thumb" onclick="selectRoom('standard', 7, this)" decoding="sync">
+                    <img src="svas/st8.1.jpg" alt="Комната 8" class="room-thumb" onclick="selectRoom('standard', 8, this)" decoding="sync">
+                    <img src="svas/st9.1.jpeg" alt="Комната 9" class="room-thumb" onclick="selectRoom('standard', 9, this)" decoding="sync">
+                </div>
+
+                <div class="modal-info">
+                    <div class="modal-slider">
+                        <div class="modal-slider-track" id="standardPreviewTrack">
+                            <img src="svas/st1.1.jpg" alt="Ракурс 1" decoding="sync">
+                            <img src="svas/st1.2.jpg" alt="Ракурс 2" decoding="sync">
+                            <img src="svas/st1.3.jpg" alt="Ракурс 3" decoding="sync">
+                            <img src="svas/st1.4.jpg" alt="Ракурс 4" decoding="sync">
+                        </div>
+                        <button class="modal-slider-btn prev" onclick="moveModalSlide('standard', -1)">&#10094;</button>
+                        <button class="modal-slider-btn next" onclick="moveModalSlide('standard', 1)">&#10095;</button>
+                        <div class="modal-slider-dots" id="standardDots">
+                            <span class="modal-dot active" onclick="modalSlideTo('standard', 0)"></span>
+                            <span class="modal-dot" onclick="modalSlideTo('standard', 1)"></span>
+                            <span class="modal-dot" onclick="modalSlideTo('standard', 2)"></span>
+                            <span class="modal-dot" onclick="modalSlideTo('standard', 3)"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-menu-img-wrapper">
+                        <img src="svas/stmenu.jpg" alt="Меню тарифа Стандарт" class="modal-menu-img" decoding="sync">
+                    </div>
+
+                    <!-- ТОЛЬКО КНОПКА -->
+                    <button class="modal-btn" onclick="openBooking('Стандарт')">Забронировать</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА ПРЕМИУМ (БЕЗ ФОРМЫ, ТОЛЬКО КНОПКА) -->
+    <div id="modal-premium" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close-btn" onclick="closeModal('modal-premium')">&times;</span>
+            <h2>Тариф «Премиум»</h2>
+            
+            <div class="modal-layout">
+                <div class="modal-room-grid" id="premiumGrid">
+                    <img src="svas/vip1.1.jpg" alt="VIP 1" class="room-thumb selected" onclick="selectRoom('premium', 1, this)" decoding="sync">
+                    <img src="svas/vip2.1.jpg" alt="VIP 2" class="room-thumb" onclick="selectRoom('premium', 2, this)" decoding="sync">
+                    <img src="svas/vip3.1.jpg" alt="VIP 3" class="room-thumb" onclick="selectRoom('premium', 3, this)" decoding="sync">
+                    <img src="svas/vip4.1.jpg" alt="VIP 4" class="room-thumb" onclick="selectRoom('premium', 4, this)" decoding="sync">
+                    <img src="svas/vip5.1.jpg" alt="VIP 5" class="room-thumb" onclick="selectRoom('premium', 5, this)" decoding="sync">
+                    <img src="svas/vip6.1.jpg" alt="VIP 6" class="room-thumb" onclick="selectRoom('premium', 6, this)" decoding="sync">
+                    <img src="svas/vip7.1.jpg" alt="VIP 7" class="room-thumb" onclick="selectRoom('premium', 7, this)" decoding="sync">
+                    <img src="svas/vip8.1.jpg" alt="VIP 8" class="room-thumb" onclick="selectRoom('premium', 8, this)" decoding="sync">
+                    <img src="svas/vip9.1.jpg" alt="VIP 9" class="room-thumb" onclick="selectRoom('premium', 9, this)" decoding="sync">
+                </div>
+
+                <div class="modal-info">
+                    <div class="modal-slider">
+                        <div class="modal-slider-track" id="premiumPreviewTrack">
+                            <img src="svas/vip1.1.jpg" alt="Ракурс 1" decoding="sync">
+                            <img src="svas/vip1.2.jpg" alt="Ракурс 2" decoding="sync">
+                            <img src="svas/vip1.3.jpg" alt="Ракурс 3" decoding="sync">
+                            <img src="svas/vip1.4.jpg" alt="Ракурс 4" decoding="sync">
+                        </div>
+                        <button class="modal-slider-btn prev" onclick="moveModalSlide('premium', -1)">&#10094;</button>
+                        <button class="modal-slider-btn next" onclick="moveModalSlide('premium', 1)">&#10095;</button>
+                        <div class="modal-slider-dots" id="premiumDots">
+                            <span class="modal-dot active" onclick="modalSlideTo('premium', 0)"></span>
+                            <span class="modal-dot" onclick="modalSlideTo('premium', 1)"></span>
+                            <span class="modal-dot" onclick="modalSlideTo('premium', 2)"></span>
+                            <span class="modal-dot" onclick="modalSlideTo('premium', 3)"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-menu-img-wrapper">
+                        <img src="svas/vipmenu.jpg" alt="Меню тарифа Премиум" class="modal-menu-img" decoding="sync">
+                    </div>
+
+                    <!-- ТОЛЬКО КНОПКА -->
+                    <button class="modal-btn" onclick="openBooking('Премиум')">Забронировать</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- НОВОЕ МОДАЛЬНОЕ ОКНО ДЛЯ БРОНИРОВАНИЯ -->
+    <div id="modal-booking" class="modal">
+        <div class="modal-content modal-booking">
+            <span class="close-btn" onclick="closeModal('modal-booking')">&times;</span>
+            <h2>Забронировать стол</h2>
+            <p id="bookingTariff" style="color: var(--gold-bright); font-size: 20px; margin-bottom: 20px;"></p>
+
+            <form class="modal-form" id="bookingForm">
+                <input type="text" id="bookingName" placeholder="Ваше имя" required>
+                <input type="tel" id="bookingPhone" placeholder="Телефон" required>
+                <div class="time-inputs">
+                    <input type="time" id="bookingFrom" required title="Со скольки">
+                    <span>—</span>
+                    <input type="time" id="bookingTo" required title="До скольки">
+                </div>
+                <button type="submit" class="modal-btn">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p style="font-size: 22px; margin-bottom: 15px;">г. Славянск-на-Кубани, мкр-н Кубрис</p>
+            <p style="font-size: 22px; margin-bottom: 15px;">ул. Зеленского 10, Мат-fuck</p>
+            <p style="font-size: 26px; font-weight: bold; margin-bottom: 15px;">
+                <a href="tel:+79152637069">8 915 263-70-69</a>
+            </p>
+            <p style="font-size: 20px; color: #a0a0a0;">Администратор Ксения</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
