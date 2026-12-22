@@ -341,7 +341,17 @@ function selectRoom(type, roomNum, thumbEl) {
     selectedRoom.type = type;
     selectedRoom.num = roomNum;
 
-    s.slider.resetToStart();
+    // Жёсткий сброс слайдера на первую фотку
+    s.slider.animId++;
+    if (s.slider.timer) {
+        clearTimeout(s.slider.timer);
+        s.slider.timer = null;
+    }
+    s.slider.animating = false;
+    s.slider.queued = 0;
+    s.slider.pos = 0;
+    s.slider.setTransform(false);
+    s.slider.updateDots(0);
 }
 
 initModalSlider('standard');
@@ -360,7 +370,6 @@ function openBooking(tariffName) {
     const tariffLabel = document.getElementById('bookingTariff');
     if (tariffLabel) tariffLabel.textContent = `Тариф: ${tariffName}`;
 
-    const typeKey = tariffName === 'Стандарт' ? 'standard' : 'premium';
     const roomNum = selectedRoom.num || 1;
 
     document.getElementById('bookingRoomType').value = tariffName;
