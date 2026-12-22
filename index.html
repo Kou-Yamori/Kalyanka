@@ -144,7 +144,7 @@
         </div>
     </section>
 
-    <!-- МОДАЛКА СТАНДАРТ (БЕЗ ФОРМЫ, ТОЛЬКО КНОПКА) -->
+    <!-- МОДАЛКА СТАНДАРТ -->
     <div id="modal-standard" class="modal">
         <div class="modal-content modal-large">
             <span class="close-btn" onclick="closeModal('modal-standard')">&times;</span>
@@ -185,14 +185,13 @@
                         <img src="svas/stmenu.jpg" alt="Меню тарифа Стандарт" class="modal-menu-img" decoding="sync">
                     </div>
 
-                    <!-- ТОЛЬКО КНОПКА -->
                     <button class="modal-btn" onclick="openBooking('Стандарт')">Забронировать</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- МОДАЛКА ПРЕМИУМ (БЕЗ ФОРМЫ, ТОЛЬКО КНОПКА) -->
+    <!-- МОДАЛКА ПРЕМИУМ -->
     <div id="modal-premium" class="modal">
         <div class="modal-content modal-large">
             <span class="close-btn" onclick="closeModal('modal-premium')">&times;</span>
@@ -233,32 +232,41 @@
                         <img src="svas/vipmenu.jpg" alt="Меню тарифа Премиум" class="modal-menu-img" decoding="sync">
                     </div>
 
-                    <!-- ТОЛЬКО КНОПКА -->
                     <button class="modal-btn" onclick="openBooking('Премиум')">Забронировать</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- НОВОЕ МОДАЛЬНОЕ ОКНО ДЛЯ БРОНИРОВАНИЯ -->
+    <!-- МОДАЛЬНОЕ ОКНО БРОНИРОВАНИЯ -->
     <div id="modal-booking" class="modal">
         <div class="modal-content modal-booking">
             <span class="close-btn" onclick="closeModal('modal-booking')">&times;</span>
             <h2>Забронировать стол</h2>
             <p id="bookingTariff" style="color: var(--gold-bright); font-size: 20px; margin-bottom: 20px;"></p>
 
-            <form class="modal-form" id="bookingForm">
-                <input type="text" id="bookingName" placeholder="Ваше имя" required>
-                <input type="tel" id="bookingPhone" placeholder="Телефон" required>
+            <form class="modal-form" id="bookingForm"
+                  action="https://docs.google.com/forms/d/e/1FAIpQLSfS1r2NbMjcy0336AHO1xGoEj4MGd2VQxRmrZpU4MQskwTsxw/formResponse"
+                  method="POST" target="hidden_iframe">
+                <input type="text" id="bookingName" name="entry.1246807460" placeholder="Ваше имя" required>
+                <input type="tel" id="bookingPhone" name="entry.566464660" placeholder="Телефон" required>
+
+                <input type="hidden" id="bookingRoomType" name="entry.1086425720">
+                <input type="hidden" id="bookingRoomNum" name="entry.1249742292">
+                <input type="hidden" id="bookingOrderId" name="entry.228282254">
+
                 <div class="time-inputs">
-                    <input type="time" id="bookingFrom" required title="Со скольки">
+                    <input type="time" id="bookingFrom" name="entry.1299362882" required title="Со скольки">
                     <span>—</span>
-                    <input type="time" id="bookingTo" required title="До скольки">
+                    <input type="time" id="bookingTo" name="entry.1962326717" required title="До скольки">
                 </div>
+
                 <button type="submit" class="modal-btn">Отправить заявку</button>
             </form>
         </div>
     </div>
+
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
 
     <footer class="footer">
         <div class="container">
