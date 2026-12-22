@@ -298,6 +298,9 @@ function getRoomPaths(type, roomNum) {
     return [p(1), p(2), p(3), p(4)];
 }
 
+// --- СОХРАНЕНИЕ ВЫБРАННОЙ КОМНАТЫ ---
+let selectedRoom = { type: null, num: null };
+
 // --- ВЫБОР КОМНАТЫ ---
 function selectRoom(type, roomNum, thumbEl) {
     const s = modalSliders[type];
@@ -335,6 +338,9 @@ function selectRoom(type, roomNum, thumbEl) {
         });
     }
 
+    selectedRoom.type = type;
+    selectedRoom.num = roomNum;
+
     s.slider.resetToStart();
 }
 
@@ -346,14 +352,20 @@ function openBooking(tariffName) {
     document.querySelectorAll('.modal.active').forEach(m => m.classList.remove('active'));
 
     const bookingModal = document.getElementById('modal-booking');
-    if (bookingModal) {
-        bookingModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-        const tariffLabel = document.getElementById('bookingTariff');
-        if (tariffLabel) {
-            tariffLabel.textContent = `Тариф: ${tariffName}`;
-        }
-    }
+    if (!bookingModal) return;
+
+    bookingModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    const tariffLabel = document.getElementById('bookingTariff');
+    if (tariffLabel) tariffLabel.textContent = `Тариф: ${tariffName}`;
+
+    const typeKey = tariffName === 'Стандарт' ? 'standard' : 'premium';
+    const roomNum = selectedRoom.num || 1;
+
+    document.getElementById('bookingRoomType').value = tariffName;
+    document.getElementById('bookingRoomNum').value = roomNum;
+    document.getElementById('bookingOrderId').value = 'ORD-' + Date.now();
 }
 
 // --- ФОРМА БРОНИРОВАНИЯ + ПРОВЕРКА ВРЕМЕНИ ---
@@ -363,7 +375,6 @@ if (bookingForm) {
     const bookingFrom = document.getElementById('bookingFrom');
     const bookingTo = document.getElementById('bookingTo');
 
-    // Создаём скрытую подсказку об ошибке под полями времени
     let timeErrorEl = null;
     if (bookingFrom && bookingTo) {
         timeErrorEl = document.createElement('div');
@@ -398,8 +409,6 @@ if (bookingForm) {
             isValid = false;
             errorText = 'Время «До» не может совпадать со временем «С»';
         } else if (toMin < fromMin) {
-            // Разрешаем ночной переход (кальянная работает с 12:00 до 02:00,
-            // но на всякий случай до 06:00, если бросок не больше 14 часов)
             const duration = (toMin - fromMin + 1440) % 1440;
             const isOvernight = fromMin >= 12 * 60 && toMin <= 6 * 60 && duration <= 14 * 60;
             if (!isOvernight) {
@@ -430,9 +439,8 @@ if (bookingForm) {
     }
 
     bookingForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-
         if (!validateBookingTime()) {
+            e.preventDefault();
             bookingTo.reportValidity();
             bookingTo.focus();
             return;
@@ -440,15 +448,18 @@ if (bookingForm) {
 
         const nameInput = document.getElementById('bookingName');
         const name = nameInput ? nameInput.value : 'Гость';
-        alert(`Спасибо, ${name}! Ваша заявка на бронирование принята. Администратор Ксения свяжется с вами.`);
-        bookingForm.reset();
-        if (bookingTo) bookingTo.setCustomValidity('');
-        if (timeErrorEl) timeErrorEl.style.display = 'none';
 
-        const modal = bookingForm.closest('.modal');
-        if (modal) {
-            modal.classList.remove('active');
-            document.body.style.overflow = '';
-        }
+        setTimeout(() => {
+            alert(`Спасибо, ${name}! Ваша заявка на бронирование принята. Администратор Ксения свяжется с вами.`);
+            bookingForm.reset();
+            if (bookingTo) bookingTo.setCustomValidity('');
+            if (timeErrorEl) timeErrorEl.style.display = 'none';
+
+            const modal = bookingForm.closest('.modal');
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }, 500);
     });
 }
