@@ -293,7 +293,7 @@ function getRoomPaths(type, roomNum) {
     const isStandard = type === 'standard';
     const ext = (isStandard && roomNum === 9) ? 'jpeg' : 'jpg';
     const prefix = isStandard ? 'st' : 'vip';
-    const bust = '?v=104';
+    const bust = '?v=106';
     const p = (n) => `svas/${prefix}${roomNum}.${n}.${ext}${bust}`;
     return [p(1), p(2), p(3), p(4)];
 }
